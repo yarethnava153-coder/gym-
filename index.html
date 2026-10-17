@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página demostrativa del gimnasio IRON CLUB.">
+    <title>IRON CLUB | Gimnasio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #101214;
+            color: #f4f4f4;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background-color: #171a1d;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #303438;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span,
+        .naranja {
+            color: #f5a623;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f5a623;
+        }
+
+        .inicio {
+            min-height: 520px;
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, .72),
+                    rgba(0, 0, 0, .72)
+                ),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80");
+
+            background-position: center;
+            background-size: cover;
+        }
+
+        .inicio h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.1;
+            margin: 15px 0;
+        }
+
+        .inicio p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            font-size: 19px;
+        }
+
+        .boton {
+            display: inline-block;
+            background-color: #f5a623;
+            color: #111;
+            padding: 12px 25px;
+            border: 0;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .boton:hover {
+            background-color: #ffbd4a;
+        }
+
+        section {
+            padding: 65px 8%;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .titulo h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .titulo p {
+            color: #b9bec3;
+        }
+
+        .servicios,
+        .planes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background-color: #1b1f22;
+            border: 1px solid #303438;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .contenido {
+            padding: 22px;
+        }
+
+        .contenido h3 {
+            color: #f5a623;
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .contenido p {
+            color: #c5c8cb;
+        }
+
+        .nosotros {
+            background-color: #171a1d;
+        }
+
+        .sobre-nosotros {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .sobre-nosotros img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .sobre-nosotros h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .sobre-nosotros p {
+            color: #c5c8cb;
+            margin-bottom: 15px;
+        }
+
+        .precio {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .precio small {
+            font-size: 15px;
+            color: #b9bec3;
+        }
+
+        .contenido ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .contenido li {
+            padding: 5px 0;
+        }
+
+        .contenido li::before {
+            content: "✓ ";
+            color: #f5a623;
+            font-weight: bold;
+        }
+
+        .contacto {
+            text-align: center;
+        }
+
+        .contacto p {
+            color: #c5c8cb;
+            margin: 10px;
+        }
+
+        .descargar {
+            background-color: #171a1d;
+            border-top: 1px solid #303438;
+        }
+
+        footer {
+            background-color: #080909;
+            text-align: center;
+            padding: 22px;
+            color: #b9bec3;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .servicios,
+            .planes,
+            .sobre-nosotros {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO Y MENÚ -->
+    <header>
+        <a href="#inicio" class="logo">
+            IRON<span>CLUB</span>
+        </a>
+
+        <nav aria-label="Menú principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#planes">Planes</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#descargar">Descargar página</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SECCIÓN PRINCIPAL -->
+        <section class="inicio" id="inicio">
+            <div>
+                <p class="naranja">TU ESFUERZO, TU CAMBIO</p>
+
+                <h1>
+                    SUPERA TUS<br>
+                    <span class="naranja">PROPIOS LÍMITES</span>
+                </h1>
+
+                <p>
+                    Entrena con propósito, gana fuerza y construye una
+                    versión más saludable de ti.
+                    ¡Tu mejor momento empieza hoy!
+                </p>
+
+                <a href="#planes" class="boton">
+                    Ver planes
+                </a>
+
+                <a href="#servicios" class="boton">
+                    Nuestros servicios
+                </a>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section id="servicios">
+            <div class="titulo">
+                <h2>
+                    Nuestros
+                    <span class="naranja">servicios</span>
+                </h2>
+
+                <p>
+                    Encuentra el entrenamiento ideal para alcanzar tus objetivos.
+                </p>
+            </div>
+
+            <div class="servicios">
+
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80"
+                        alt="Persona entrenando con pesas">
+
+                    <div class="contenido">
+                        <h3>Área de pesas</h3>
+                        <p>
+                            Desarrolla fuerza y masa muscular con equipos
+                            para trabajar diferentes grupos musculares.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80"
+                        alt="Máquinas dentro de un gimnasio">
+
+                    <div class="contenido">
+                        <h3>Cardio</h3>
+                        <p>
+                            Mejora tu resistencia física utilizando caminadoras,
+                            bicicletas y otras máquinas cardiovasculares.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <img
+                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+                        alt="Atleta haciendo ejercicio">
+
+                    <div class="contenido">
+                        <h3>Entrenamiento personal</h3>
+                        <p>
+                            Sigue rutinas adaptadas a tus metas con orientación
+                            para mejorar tu técnica y rendimiento.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- NOSOTROS -->
+        <section class="nosotros" id="nosotros">
+            <div class="sobre-nosotros">
+
+                <img
+                    src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1100&q=80"
+                    alt="Instalaciones del gimnasio">
+
+                <div>
+                    <h2>
+                        Más que un gimnasio, una
+                        <span class="naranja">comunidad</span>
+                    </h2>
+
+                    <p>
+                        En IRON CLUB creemos que cada persona tiene sus
+                        propias metas y que la constancia es la clave
+                        para alcanzarlas.
+                    </p>
+
+                    <p>
+                        Nuestro objetivo es ofrecer un espacio cómodo para
+                        entrenar, aprender y mejorar tu condición física.
+                    </p>
+
+                    <a href="#contacto" class="boton">
+                        Conócenos
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PLANES Y PRECIOS -->
+        <section id="planes">
+            <div class="titulo">
+                <h2>
+                    Planes de
+                    <span class="naranja">membresía</span>
+                </h2>
+
+                <p>
+                    Elige el plan que mejor se adapte a tus necesidades.
+                    Precios de ejemplo.
+                </p>
+            </div>
+
+            <div class="planes">
+
+                <article class="tarjeta">
+                    <div class="contenido">
+                        <h3>Plan Básico</h3>
+
+                        <div class="precio">
+                            $299 <small>/ mes</small>
+                        </div>
+
+                        <ul>
+                            <li>Acceso al área de pesas</li>
+                            <li>Área de cardio</li>
+                            <li>Horario regular</li>
+                        </ul>
+
+                        <a href="#contacto" class="boton">
+                            Elegir plan
+                        </a>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="contenido">
+                        <h3>Plan Plus</h3>
+
+                        <div class="precio">
+                            $449 <small>/ mes</small>
+                        </div>
+
+                        <ul>
+                            <li>Todos los beneficios básicos</li>
+                            <li>Clases grupales</li>
+                            <li>Rutina inicial</li>
+                        </ul>
+
+                        <a href="#contacto" class="boton">
+                            Elegir plan
+                        </a>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="contenido">
+                        <h3>Plan Premium</h3>
+
+                        <div class="precio">
+                            $599 <small>/ mes</small>
+                        </div>
+
+                        <ul>
+                            <li>Todos los beneficios Plus</li>
+                            <li>Asesoría personalizada</li>
+                            <li>Seguimiento mensual</li>
+                        </ul>
+
+                        <a href="#contacto" class="boton">
+                            Elegir plan
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="contacto" id="contacto">
+            <div class="titulo">
+                <h2>
+                    ¡Comienza tu
+                    <span class="naranja">cambio!</span>
+                </h2>
+
+                <p>
+                    Estamos listos para acompañarte en tus objetivos.
+                </p>
+            </div>
+
+            <p>
+                <strong>Dirección:</strong>
+                Av. Ejemplo 123, Puebla, México
+            </p>
+
+            <p>
+                <strong>Teléfono:</strong>
+                222 123 4567
+            </p>
+
+            <p>
+                <strong>Correo:</strong>
+                contacto@ironclub.com
+            </p>
+
+            <p>
+                <strong>Horario:</strong>
+                Lunes a viernes, 6:00 a. m. a 10:00 p. m.
+            </p>
+
+            <p>
+                <strong>Sábados:</strong>
+                8:00 a. m. a 2:00 p. m.
+            </p>
+
+            <a href="mailto:contacto@ironclub.com" class="boton">
+                Enviar correo
+            </a>
+        </section>
+
+        <!-- APARTADO PARA DESCARGAR LA PÁGINA -->
+        <section class="descargar contacto" id="descargar">
+            <div class="titulo">
+                <h2>
+                    Descarga nuestra
+                    <span class="naranja">página web</span>
+                </h2>
+
+                <p>
+                    Guarda una copia de esta página en tu computadora
+                    o dispositivo como archivo HTML.
+                </p>
+
+                <button
+                    type="button"
+                    class="boton"
+                    id="descargarPagina">
+                    ⬇ Descargar página web
+                </button>
+
+                <p id="mensajeDescarga" aria-live="polite"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026 IRON CLUB | Gimnasio</p>
+        <p>Página de demostración para proyecto escolar.</p>
+    </footer>
+
+    <!-- SCRIPT PARA DESCARGAR LA PÁGINA -->
+    <script>
+        document
+            .getElementById("descargarPagina")
+            .addEventListener("click", function () {
+
+                // Obtener el HTML completo de la página actual.
+                const contenidoHTML =
+                    "<!DOCTYPE html>\n" +
+                    document.documentElement.outerHTML;
+
+                // Crear el archivo HTML.
+                const archivo = new Blob(
+                    [contenidoHTML],
+                    { type: "text/html;charset=utf-8" }
+                );
+
+                // Crear una dirección temporal para el archivo.
+                const urlArchivo = URL.createObjectURL(archivo);
+
+                // Crear el enlace que iniciará la descarga.
+                const enlaceTemporal = document.createElement("a");
+
+                enlaceTemporal.href = urlArchivo;
+                enlaceTemporal.download = "pagina_gimnasio.html";
+                enlaceTemporal.style.display = "none";
+
+                document.body.appendChild(enlaceTemporal);
+
+                // Iniciar la descarga.
+                enlaceTemporal.click();
+
+                // Eliminar el enlace temporal.
+                enlaceTemporal.remove();
+
+                document.getElementById("mensajeDescarga").textContent =
+                    "La descarga de pagina_gimnasio.html se ha solicitado. " +
+                    "Revisa la carpeta de descargas de tu navegador.";
+
+                // Liberar el recurso temporal después de iniciar la descarga.
+                setTimeout(function () {
+                    URL.revokeObjectURL(urlArchivo);
+                }, 1000);
+            });
+    </script>
+
+</body>
+</html>
